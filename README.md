@@ -6,6 +6,8 @@ A small reproducible lab for a synthetic refund authorization problem. It compar
 
 ![Greenlight lab architecture: business contract, reviewed policy, Greenlight check and decision boundary](drawings/architecture-animated.webp)
 
+[Static diagram](drawings/architecture-static.png) is available for reduced-motion viewing.
+
 The diagram shows the verification flow and its limits. A formal policy claim does not prove a deployed gateway, agent or refund integration.
 ## Run
 
