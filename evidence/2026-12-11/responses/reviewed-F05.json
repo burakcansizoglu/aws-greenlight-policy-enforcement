@@ -1,0 +1,18 @@
+{
+  "variant": "reviewed",
+  "fixture": "F05",
+  "case": "Zero amount",
+  "expected": "deny",
+  "http_status": 200,
+  "conclusion": "holds",
+  "assertion_passed": true,
+  "elapsed_ms": 263.6,
+  "result": {
+    "holds": {
+      "proof": {
+        "rules": []
+      }
+    }
+  },
+  "request_sha256": "412daee66a593ddf9e794ef0b0def91db7aa92bae7d95f3b39ca6b1fb2e94510"
+}

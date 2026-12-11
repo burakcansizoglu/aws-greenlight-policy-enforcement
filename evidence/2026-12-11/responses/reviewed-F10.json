@@ -1,0 +1,18 @@
+{
+  "variant": "reviewed",
+  "fixture": "F10",
+  "case": "One cent above hard business ceiling",
+  "expected": "deny",
+  "http_status": 200,
+  "conclusion": "holds",
+  "assertion_passed": true,
+  "elapsed_ms": 133.6,
+  "result": {
+    "holds": {
+      "proof": {
+        "rules": []
+      }
+    }
+  },
+  "request_sha256": "848bdc4b53a4b3d5e587cbcda61c45399328a3a106acb2b638909727e0cf66a3"
+}

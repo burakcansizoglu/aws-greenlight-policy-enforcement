@@ -1,0 +1,18 @@
+{
+  "variant": "reviewed",
+  "fixture": "F08",
+  "case": "Order belongs to somebody else",
+  "expected": "deny",
+  "http_status": 200,
+  "conclusion": "holds",
+  "assertion_passed": true,
+  "elapsed_ms": 499.9,
+  "result": {
+    "holds": {
+      "proof": {
+        "rules": []
+      }
+    }
+  },
+  "request_sha256": "baf177ae7513cbb4c357e26bb01d10fd983b66893db8d72a706e7bf041124ae9"
+}

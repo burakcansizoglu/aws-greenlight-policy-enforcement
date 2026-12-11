@@ -1,0 +1,21 @@
+{
+  "variant": "weak",
+  "fixture": "F06",
+  "case": "Negative amount",
+  "expected": "deny",
+  "http_status": 200,
+  "conclusion": "fails",
+  "assertion_passed": false,
+  "elapsed_ms": 308.1,
+  "result": {
+    "fails": {
+      "example": {
+        "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: -100, approved: false, identity_verified: true, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+        "decidedBy": [
+          "refund_weak"
+        ]
+      }
+    }
+  },
+  "request_sha256": "02acc4a8ea7adcf3c3ae68e0b0f0eec7ae15438352bfad0078f3af4bdcb75e82"
+}

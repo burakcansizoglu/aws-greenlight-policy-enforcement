@@ -1,0 +1,18 @@
+{
+  "variant": "reviewed",
+  "fixture": "F09",
+  "case": "Approval does not replace identity",
+  "expected": "deny",
+  "http_status": 200,
+  "conclusion": "holds",
+  "assertion_passed": true,
+  "elapsed_ms": 436.3,
+  "result": {
+    "holds": {
+      "proof": {
+        "rules": []
+      }
+    }
+  },
+  "request_sha256": "3d357739717c518488145477f8be8b74fa39855ba6e9945a9d2ec40a15d48920"
+}

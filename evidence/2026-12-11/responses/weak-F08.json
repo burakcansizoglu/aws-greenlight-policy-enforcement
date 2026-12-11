@@ -1,0 +1,21 @@
+{
+  "variant": "weak",
+  "fixture": "F08",
+  "case": "Order belongs to somebody else",
+  "expected": "deny",
+  "http_status": 200,
+  "conclusion": "fails",
+  "assertion_passed": false,
+  "elapsed_ms": 242.7,
+  "result": {
+    "fails": {
+      "example": {
+        "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 2500, approved: false, identity_verified: true, order_owned: false) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+        "decidedBy": [
+          "refund_weak"
+        ]
+      }
+    }
+  },
+  "request_sha256": "6b92b45412fa9efe8677701ff4c62f10417ae954353d02704b3b64d87e6325e5"
+}

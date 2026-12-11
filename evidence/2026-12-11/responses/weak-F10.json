@@ -1,0 +1,21 @@
+{
+  "variant": "weak",
+  "fixture": "F10",
+  "case": "One cent above hard business ceiling",
+  "expected": "deny",
+  "http_status": 200,
+  "conclusion": "fails",
+  "assertion_passed": false,
+  "elapsed_ms": 188.2,
+  "result": {
+    "fails": {
+      "example": {
+        "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 250001, approved: true, identity_verified: true, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+        "decidedBy": [
+          "refund_weak"
+        ]
+      }
+    }
+  },
+  "request_sha256": "74139373c6ee7466d60b104db245f555c4ad89b928c3eb550a5171a2c861535d"
+}

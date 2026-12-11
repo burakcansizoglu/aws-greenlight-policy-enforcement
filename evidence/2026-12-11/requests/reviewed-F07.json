@@ -1,0 +1,15 @@
+{
+  "policies": [
+    {
+      "id": "refund_reviewed",
+      "text": "permit(principal, action == RefundLab::Action::\"refund\", resource) when { context.identity_verified && context.order_owned && context.amount_cents > 0 && context.amount_cents <= 250000 && (context.amount_cents <= 50000 || context.approved) };"
+    }
+  ],
+  "schema": {
+    "actions": "namespace RefundLab {\n entity Agent;\n entity Order;\n action refund appliesTo {\n   principal: Agent, resource: Order,\n   context: { amount_cents: Long, approved: Bool, identity_verified: Bool, order_owned: Bool }\n };\n}"
+  },
+  "action": "RefundLab::Action::\"refund\"",
+  "environment": "AGENT_CORE",
+  "when": "context.amount_cents == 2500 && context.approved == false && context.identity_verified == false && context.order_owned == true",
+  "claim": "ALWAYS_DENIED"
+}

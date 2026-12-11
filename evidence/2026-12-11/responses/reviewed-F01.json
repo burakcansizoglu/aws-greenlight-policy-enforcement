@@ -1,0 +1,21 @@
+{
+  "variant": "reviewed",
+  "fixture": "F01",
+  "case": "Small verified refund",
+  "expected": "allow",
+  "http_status": 200,
+  "conclusion": "holds",
+  "assertion_passed": true,
+  "elapsed_ms": 294.2,
+  "result": {
+    "holds": {
+      "example": {
+        "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 2500, approved: false, identity_verified: true, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+        "decidedBy": [
+          "refund_reviewed"
+        ]
+      }
+    }
+  },
+  "request_sha256": "69b1d13ea414364c513a1464a2e8aa13da8ac87e8db25e54630e75e1befb15ae"
+}

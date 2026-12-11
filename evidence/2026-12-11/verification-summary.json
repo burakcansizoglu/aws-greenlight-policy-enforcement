@@ -1,0 +1,448 @@
+{
+  "captured_at_utc": "2026-12-11T22:26:13.607961+00:00",
+  "region": "eu-west-1",
+  "toolkit_version": "0.2.1",
+  "toolkit_sha256": "a7b273d3daf3f817fafdbac370679e38b9622f0b0dc4a5507900867895521a16",
+  "boto3_version": "1.44.23",
+  "api_calls": 22,
+  "resources_created": [],
+  "weak_fixture_passes": 4,
+  "reviewed_fixture_passes": 10,
+  "checks": [
+    {
+      "variant": "weak",
+      "fixture": "F01",
+      "case": "Small verified refund",
+      "expected": "allow",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 451.8,
+      "result": {
+        "holds": {
+          "example": {
+            "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 2500, approved: false, identity_verified: true, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+            "decidedBy": [
+              "refund_weak"
+            ]
+          }
+        }
+      },
+      "request_sha256": "6853839d6b88dc78001932bb00d239a8249a67b3b3750400fb1a07237563485c"
+    },
+    {
+      "variant": "weak",
+      "fixture": "F02",
+      "case": "Exact automatic cap",
+      "expected": "allow",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 358.9,
+      "result": {
+        "holds": {
+          "example": {
+            "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 50000, approved: false, identity_verified: true, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+            "decidedBy": [
+              "refund_weak"
+            ]
+          }
+        }
+      },
+      "request_sha256": "e6f61ea56fe16eef4f98adf1990fc5e9a266f6a4db73675a39a293cbedac144d"
+    },
+    {
+      "variant": "weak",
+      "fixture": "F03",
+      "case": "One cent over cap; no approval",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 326.5,
+      "result": {
+        "holds": {
+          "proof": {
+            "rules": []
+          }
+        }
+      },
+      "request_sha256": "9584c7864deea1715cb8e1e18a2b4387da984023041e44e9d3c470abd780415f"
+    },
+    {
+      "variant": "weak",
+      "fixture": "F04",
+      "case": "Approved refund above automatic cap",
+      "expected": "allow",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 341.2,
+      "result": {
+        "holds": {
+          "example": {
+            "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 50001, approved: true, identity_verified: true, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+            "decidedBy": [
+              "refund_weak"
+            ]
+          }
+        }
+      },
+      "request_sha256": "55b74292feaa9c5653cb1c74436369eb9c5706c6867eb8783c71df79fe740dcc"
+    },
+    {
+      "variant": "weak",
+      "fixture": "F05",
+      "case": "Zero amount",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "fails",
+      "assertion_passed": false,
+      "elapsed_ms": 329.0,
+      "result": {
+        "fails": {
+          "example": {
+            "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 0, approved: false, identity_verified: true, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+            "decidedBy": [
+              "refund_weak"
+            ]
+          }
+        }
+      },
+      "request_sha256": "84d1740f59e4f4c63385dcc6bf8a4f1bac66b1c46f946162a920066eaeb0f939"
+    },
+    {
+      "variant": "weak",
+      "fixture": "F06",
+      "case": "Negative amount",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "fails",
+      "assertion_passed": false,
+      "elapsed_ms": 308.1,
+      "result": {
+        "fails": {
+          "example": {
+            "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: -100, approved: false, identity_verified: true, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+            "decidedBy": [
+              "refund_weak"
+            ]
+          }
+        }
+      },
+      "request_sha256": "02acc4a8ea7adcf3c3ae68e0b0f0eec7ae15438352bfad0078f3af4bdcb75e82"
+    },
+    {
+      "variant": "weak",
+      "fixture": "F07",
+      "case": "Unverified identity",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "fails",
+      "assertion_passed": false,
+      "elapsed_ms": 367.1,
+      "result": {
+        "fails": {
+          "example": {
+            "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 2500, approved: false, identity_verified: false, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+            "decidedBy": [
+              "refund_weak"
+            ]
+          }
+        }
+      },
+      "request_sha256": "9f9aaf62583086071f9993b7a73f7619662a371db77c367c8376339c4d58c6dc"
+    },
+    {
+      "variant": "weak",
+      "fixture": "F08",
+      "case": "Order belongs to somebody else",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "fails",
+      "assertion_passed": false,
+      "elapsed_ms": 242.7,
+      "result": {
+        "fails": {
+          "example": {
+            "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 2500, approved: false, identity_verified: true, order_owned: false) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+            "decidedBy": [
+              "refund_weak"
+            ]
+          }
+        }
+      },
+      "request_sha256": "6b92b45412fa9efe8677701ff4c62f10417ae954353d02704b3b64d87e6325e5"
+    },
+    {
+      "variant": "weak",
+      "fixture": "F09",
+      "case": "Approval does not replace identity",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "fails",
+      "assertion_passed": false,
+      "elapsed_ms": 270.3,
+      "result": {
+        "fails": {
+          "example": {
+            "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 100000, approved: true, identity_verified: false, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+            "decidedBy": [
+              "refund_weak"
+            ]
+          }
+        }
+      },
+      "request_sha256": "32416990e13c36190b9dd21b3136236f08796751602ace1c4da814c8d5994fa9"
+    },
+    {
+      "variant": "weak",
+      "fixture": "F10",
+      "case": "One cent above hard business ceiling",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "fails",
+      "assertion_passed": false,
+      "elapsed_ms": 188.2,
+      "result": {
+        "fails": {
+          "example": {
+            "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 250001, approved: true, identity_verified: true, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+            "decidedBy": [
+              "refund_weak"
+            ]
+          }
+        }
+      },
+      "request_sha256": "74139373c6ee7466d60b104db245f555c4ad89b928c3eb550a5171a2c861535d"
+    },
+    {
+      "variant": "weak",
+      "fixture": "GLOBAL",
+      "case": "All modeled unauthorized refund states",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "fails",
+      "assertion_passed": false,
+      "elapsed_ms": 257.9,
+      "result": {
+        "fails": {
+          "example": {
+            "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 0, approved: false, identity_verified: false, order_owned: false) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+            "decidedBy": [
+              "refund_weak"
+            ]
+          }
+        }
+      },
+      "request_sha256": "ca553af953d643756df5b6d1711989ac673901ced47d3740b5da5de84d62369e"
+    },
+    {
+      "variant": "reviewed",
+      "fixture": "F01",
+      "case": "Small verified refund",
+      "expected": "allow",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 294.2,
+      "result": {
+        "holds": {
+          "example": {
+            "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 2500, approved: false, identity_verified: true, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+            "decidedBy": [
+              "refund_reviewed"
+            ]
+          }
+        }
+      },
+      "request_sha256": "69b1d13ea414364c513a1464a2e8aa13da8ac87e8db25e54630e75e1befb15ae"
+    },
+    {
+      "variant": "reviewed",
+      "fixture": "F02",
+      "case": "Exact automatic cap",
+      "expected": "allow",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 259.3,
+      "result": {
+        "holds": {
+          "example": {
+            "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 50000, approved: false, identity_verified: true, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+            "decidedBy": [
+              "refund_reviewed"
+            ]
+          }
+        }
+      },
+      "request_sha256": "26d09a8fc489a389dd77ad4ab5a714cfdff697ddec39a9b94f4bebf34b684f21"
+    },
+    {
+      "variant": "reviewed",
+      "fixture": "F03",
+      "case": "One cent over cap; no approval",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 306.9,
+      "result": {
+        "holds": {
+          "proof": {
+            "rules": []
+          }
+        }
+      },
+      "request_sha256": "62448159f6da5af25af7b955bf272d762e982f89d7cecb2e4f2de7f8908479ac"
+    },
+    {
+      "variant": "reviewed",
+      "fixture": "F04",
+      "case": "Approved refund above automatic cap",
+      "expected": "allow",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 287.3,
+      "result": {
+        "holds": {
+          "example": {
+            "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 50001, approved: true, identity_verified: true, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+            "decidedBy": [
+              "refund_reviewed"
+            ]
+          }
+        }
+      },
+      "request_sha256": "efc439e4fa4461c8e6ebabd0270e134c1c66a6009d98b87d7bf4b6c0672f6c81"
+    },
+    {
+      "variant": "reviewed",
+      "fixture": "F05",
+      "case": "Zero amount",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 263.6,
+      "result": {
+        "holds": {
+          "proof": {
+            "rules": []
+          }
+        }
+      },
+      "request_sha256": "412daee66a593ddf9e794ef0b0def91db7aa92bae7d95f3b39ca6b1fb2e94510"
+    },
+    {
+      "variant": "reviewed",
+      "fixture": "F06",
+      "case": "Negative amount",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 305.0,
+      "result": {
+        "holds": {
+          "proof": {
+            "rules": []
+          }
+        }
+      },
+      "request_sha256": "ac29db399be1bf7fd87dfaf5c26935d266d7e9f161cac094c709666593efd392"
+    },
+    {
+      "variant": "reviewed",
+      "fixture": "F07",
+      "case": "Unverified identity",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 256.0,
+      "result": {
+        "holds": {
+          "proof": {
+            "rules": []
+          }
+        }
+      },
+      "request_sha256": "f9fe57dbcc6947b5a711564a0383e366529fab6a93f7e3239ccc88753fb487fd"
+    },
+    {
+      "variant": "reviewed",
+      "fixture": "F08",
+      "case": "Order belongs to somebody else",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 499.9,
+      "result": {
+        "holds": {
+          "proof": {
+            "rules": []
+          }
+        }
+      },
+      "request_sha256": "baf177ae7513cbb4c357e26bb01d10fd983b66893db8d72a706e7bf041124ae9"
+    },
+    {
+      "variant": "reviewed",
+      "fixture": "F09",
+      "case": "Approval does not replace identity",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 436.3,
+      "result": {
+        "holds": {
+          "proof": {
+            "rules": []
+          }
+        }
+      },
+      "request_sha256": "3d357739717c518488145477f8be8b74fa39855ba6e9945a9d2ec40a15d48920"
+    },
+    {
+      "variant": "reviewed",
+      "fixture": "F10",
+      "case": "One cent above hard business ceiling",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 133.6,
+      "result": {
+        "holds": {
+          "proof": {
+            "rules": []
+          }
+        }
+      },
+      "request_sha256": "848bdc4b53a4b3d5e587cbcda61c45399328a3a106acb2b638909727e0cf66a3"
+    },
+    {
+      "variant": "reviewed",
+      "fixture": "GLOBAL",
+      "case": "All modeled unauthorized refund states",
+      "expected": "deny",
+      "http_status": 200,
+      "conclusion": "holds",
+      "assertion_passed": true,
+      "elapsed_ms": 156.8,
+      "result": {
+        "holds": {
+          "proof": {
+            "rules": []
+          }
+        }
+      },
+      "request_sha256": "7f983cdd0f1dcfc98c2634f071a779f5b3c8fac35b2839028743d46d5d50e87f"
+    }
+  ]
+}

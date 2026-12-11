@@ -1,0 +1,18 @@
+{
+  "variant": "reviewed",
+  "fixture": "F07",
+  "case": "Unverified identity",
+  "expected": "deny",
+  "http_status": 200,
+  "conclusion": "holds",
+  "assertion_passed": true,
+  "elapsed_ms": 256.0,
+  "result": {
+    "holds": {
+      "proof": {
+        "rules": []
+      }
+    }
+  },
+  "request_sha256": "f9fe57dbcc6947b5a711564a0383e366529fab6a93f7e3239ccc88753fb487fd"
+}

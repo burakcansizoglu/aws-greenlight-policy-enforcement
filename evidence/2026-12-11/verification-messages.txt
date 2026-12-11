@@ -1,0 +1,27 @@
+AWS Greenlight CheckAction verification run
+Captured: 2026-12-11T22:26:13.607961+00:00; Region: eu-west-1
+PASS means the formal claim held for the supplied policy, schema and condition.
+HTTP 200 alone does not mean that the expected claim held.
+
+weak     F01    HTTP 200 | claim holds | assertion PASS | Small verified refund
+weak     F02    HTTP 200 | claim holds | assertion PASS | Exact automatic cap
+weak     F03    HTTP 200 | claim holds | assertion PASS | One cent over cap; no approval
+weak     F04    HTTP 200 | claim holds | assertion PASS | Approved refund above automatic cap
+weak     F05    HTTP 200 | claim fails | assertion FAIL | Zero amount
+weak     F06    HTTP 200 | claim fails | assertion FAIL | Negative amount
+weak     F07    HTTP 200 | claim fails | assertion FAIL | Unverified identity
+weak     F08    HTTP 200 | claim fails | assertion FAIL | Order belongs to somebody else
+weak     F09    HTTP 200 | claim fails | assertion FAIL | Approval does not replace identity
+weak     F10    HTTP 200 | claim fails | assertion FAIL | One cent above hard business ceiling
+weak     GLOBAL HTTP 200 | claim fails | assertion FAIL | All modeled unauthorized refund states
+reviewed F01    HTTP 200 | claim holds | assertion PASS | Small verified refund
+reviewed F02    HTTP 200 | claim holds | assertion PASS | Exact automatic cap
+reviewed F03    HTTP 200 | claim holds | assertion PASS | One cent over cap; no approval
+reviewed F04    HTTP 200 | claim holds | assertion PASS | Approved refund above automatic cap
+reviewed F05    HTTP 200 | claim holds | assertion PASS | Zero amount
+reviewed F06    HTTP 200 | claim holds | assertion PASS | Negative amount
+reviewed F07    HTTP 200 | claim holds | assertion PASS | Unverified identity
+reviewed F08    HTTP 200 | claim holds | assertion PASS | Order belongs to somebody else
+reviewed F09    HTTP 200 | claim holds | assertion PASS | Approval does not replace identity
+reviewed F10    HTTP 200 | claim holds | assertion PASS | One cent above hard business ceiling
+reviewed GLOBAL HTTP 200 | claim holds | assertion PASS | All modeled unauthorized refund states

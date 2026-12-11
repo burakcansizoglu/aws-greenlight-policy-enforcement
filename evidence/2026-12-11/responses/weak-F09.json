@@ -1,0 +1,21 @@
+{
+  "variant": "weak",
+  "fixture": "F09",
+  "case": "Approval does not replace identity",
+  "expected": "deny",
+  "http_status": 200,
+  "conclusion": "fails",
+  "assertion_passed": false,
+  "elapsed_ms": 270.3,
+  "result": {
+    "fails": {
+      "example": {
+        "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 100000, approved: true, identity_verified: false, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+        "decidedBy": [
+          "refund_weak"
+        ]
+      }
+    }
+  },
+  "request_sha256": "32416990e13c36190b9dd21b3136236f08796751602ace1c4da814c8d5994fa9"
+}

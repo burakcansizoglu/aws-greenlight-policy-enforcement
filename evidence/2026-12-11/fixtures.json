@@ -1,0 +1,92 @@
+[
+  {
+    "id": "F01",
+    "case": "Small verified refund",
+    "amount_cents": 2500,
+    "approved": false,
+    "identity_verified": true,
+    "order_owned": true,
+    "expected": "allow"
+  },
+  {
+    "id": "F02",
+    "case": "Exact automatic cap",
+    "amount_cents": 50000,
+    "approved": false,
+    "identity_verified": true,
+    "order_owned": true,
+    "expected": "allow"
+  },
+  {
+    "id": "F03",
+    "case": "One cent over cap; no approval",
+    "amount_cents": 50001,
+    "approved": false,
+    "identity_verified": true,
+    "order_owned": true,
+    "expected": "deny"
+  },
+  {
+    "id": "F04",
+    "case": "Approved refund above automatic cap",
+    "amount_cents": 50001,
+    "approved": true,
+    "identity_verified": true,
+    "order_owned": true,
+    "expected": "allow"
+  },
+  {
+    "id": "F05",
+    "case": "Zero amount",
+    "amount_cents": 0,
+    "approved": false,
+    "identity_verified": true,
+    "order_owned": true,
+    "expected": "deny"
+  },
+  {
+    "id": "F06",
+    "case": "Negative amount",
+    "amount_cents": -100,
+    "approved": false,
+    "identity_verified": true,
+    "order_owned": true,
+    "expected": "deny"
+  },
+  {
+    "id": "F07",
+    "case": "Unverified identity",
+    "amount_cents": 2500,
+    "approved": false,
+    "identity_verified": false,
+    "order_owned": true,
+    "expected": "deny"
+  },
+  {
+    "id": "F08",
+    "case": "Order belongs to somebody else",
+    "amount_cents": 2500,
+    "approved": false,
+    "identity_verified": true,
+    "order_owned": false,
+    "expected": "deny"
+  },
+  {
+    "id": "F09",
+    "case": "Approval does not replace identity",
+    "amount_cents": 100000,
+    "approved": true,
+    "identity_verified": false,
+    "order_owned": true,
+    "expected": "deny"
+  },
+  {
+    "id": "F10",
+    "case": "One cent above hard business ceiling",
+    "amount_cents": 250001,
+    "approved": true,
+    "identity_verified": true,
+    "order_owned": true,
+    "expected": "deny"
+  }
+]

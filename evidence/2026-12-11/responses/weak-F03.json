@@ -1,0 +1,18 @@
+{
+  "variant": "weak",
+  "fixture": "F03",
+  "case": "One cent over cap; no approval",
+  "expected": "deny",
+  "http_status": 200,
+  "conclusion": "holds",
+  "assertion_passed": true,
+  "elapsed_ms": 326.5,
+  "result": {
+    "holds": {
+      "proof": {
+        "rules": []
+      }
+    }
+  },
+  "request_sha256": "9584c7864deea1715cb8e1e18a2b4387da984023041e44e9d3c470abd780415f"
+}

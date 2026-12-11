@@ -1,29 +1,55 @@
-# AWS Greenlight policy-verification lab
+# AWS Greenlight: verify the refund policy before granting authority
 
-A small reproducible lab for a synthetic refund authorization problem. It compares a deliberately incomplete Cedar policy with reviewed identity, ownership and amount conditions through the actual Greenlight CheckAction API.
+A support agent needs permission to refund an order. A rule saying “above $500 needs approval” leaves identity, ownership, zero or negative amounts, and maximum authority unanswered. This lab makes those gaps visible through the real AWS Greenlight verification service.
 
 ## Architecture
 
-![Greenlight lab architecture: business contract, reviewed policy, Greenlight check and decision boundary](drawings/architecture-animated.webp)
+![Local Python client, offline input preparation, AWS Greenlight verification API and returned results](drawings/architecture-animated.webp)
 
-[Static diagram](drawings/architecture-static.png) is available for reduced-motion viewing.
+[Static diagram](drawings/architecture-static.png) · [Animated SVG](drawings/architecture-animated.svg)
 
-The diagram shows the verification flow and its limits. A formal policy claim does not prove a deployed gateway, agent or refund integration.
-## Run
+- **Local:** a Python command-line script, synthetic fixtures, policies and the AWS SDK. Without `--execute`, it generates unsigned request JSON offline.
+- **AWS:** the managed Greenlight `CheckAction` API checks the submitted policy model. Actual verification needs network access and an authorized AWS profile.
+- **Result:** JSON responses and an HTML report. Runtime enforcement in a gateway or Strands Box is a separate integration; no refund is executed here.
+
+## Recorded inputs, outputs and verification messages
+
+[Open the complete 11 December 2026 run](evidence/2026-12-11/README.md).
+
+The folder contains all **22 unsigned request bodies**, their observed service outputs, the ten fixtures and readable assertion messages. Request hashes match the recorded run.
+
+| Check | Weak policy | Reviewed policy |
+|---|---:|---:|
+| Fixture expectations that held | 4 / 10 | 10 / 10 |
+| Aggregate unauthorized-state claim | Fails | Holds |
+| Measured service checks | 11 | 11 |
+| Refunds executed | 0 | 0 |
+
+The claims apply to the supplied schema and trusted facts. This experiment does not test natural-language policy generation, temporal/session rules or a deployed agent integration.
+
+## Run the lab
 
 ```bash
 cd code
 python3 -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-aws sts get-caller-identity
-python lab.py --help
+.venv/bin/python -m pip install -r requirements.txt
+
+# Prepare the 22 unsigned inputs without an AWS call:
+.venv/bin/python lab.py --output verification
+
+# Verify against AWS using your authorized sandbox profile:
+.venv/bin/python lab.py \
+  --profile YOUR_SANDBOX_PROFILE \
+  --region eu-west-1 \
+  --execute \
+  --output verification
+
+# Remove the lab-owned local environment and toolkit cache:
+python3 cleanup_local.py
 ```
 
-Follow code/README.md for the exact run arguments and cleanup command. Use a disposable authorized AWS profile and a supported Greenlight preview region. The runner downloads the pinned official service model and verifies its SHA256; the vendor archive is not distributed here.
+[Full instructions and prerequisites](code/README.md) · [Problem, service explanation, pricing and results](https://www.nextrazen.com/blog/nextrazen-blog-2/what-aws-greenlight-enforces-and-what-your-team-must-decide-7)
 
-The fixture suite makes 22 service requests: ten cases under each policy and two aggregate claims. It does not create a gateway, IAM policy, Lambda, storage bucket, model runtime or refund. Formal claims are bounded by the schema and asserted facts; this is not proof of deployed runtime enforcement or trustworthy identity provenance.
+The runner pins the official toolkit service-model download by version and SHA-256. It creates no gateway, IAM policy, Lambda, storage bucket, dashboard or model runtime. Request count is bounded; billed Greenlight cost was not measured, and the absence of created resources is not a $0 cost claim.
 
-Use the cleanup script for the lab-owned local runtime and download cache. Keep credentials outside the checkout. Raw account evidence, API receipts, screenshots and article assets are retained separately in the author's archive and are not part of this source repository.
-
-Original lab code is MIT licensed, copyright 2026 Burak Cansizoglu. AWS service/toolkit material retains its upstream terms and is fetched from the official source at runtime. See the pinned URLs in code/lab.py and the AWS Greenlight documentation: https://docs.aws.amazon.com/greenlight/latest/userguide/what-is-greenlight.html
+Original lab automation and synthetic inputs: MIT, copyright 2026 Burak Cansizoglu. AWS service/toolkit material retains its upstream terms and is fetched from the official source at runtime. [AWS Greenlight documentation](https://docs.aws.amazon.com/greenlight/latest/userguide/what-is-greenlight.html).

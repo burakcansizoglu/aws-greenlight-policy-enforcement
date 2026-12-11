@@ -1,0 +1,21 @@
+{
+  "variant": "weak",
+  "fixture": "F02",
+  "case": "Exact automatic cap",
+  "expected": "allow",
+  "http_status": 200,
+  "conclusion": "holds",
+  "assertion_passed": true,
+  "elapsed_ms": 358.9,
+  "result": {
+    "holds": {
+      "example": {
+        "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 50000, approved: false, identity_verified: true, order_owned: true) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+        "decidedBy": [
+          "refund_weak"
+        ]
+      }
+    }
+  },
+  "request_sha256": "e6f61ea56fe16eef4f98adf1990fc5e9a266f6a4db73675a39a293cbedac144d"
+}

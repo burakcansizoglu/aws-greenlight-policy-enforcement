@@ -1,0 +1,21 @@
+{
+  "variant": "weak",
+  "fixture": "GLOBAL",
+  "case": "All modeled unauthorized refund states",
+  "expected": "deny",
+  "http_status": 200,
+  "conclusion": "fails",
+  "assertion_passed": false,
+  "elapsed_ms": 257.9,
+  "result": {
+    "fails": {
+      "example": {
+        "exampleTrace": "@0 scope(principal: RefundLab::Agent::\"__e0\", resource: RefundLab::Order::\"__e0\") request_context(amount_cents: 0, approved: false, identity_verified: false, order_owned: false) RefundLab::Action::\"refund\"::request(callerPrincipal: RefundLab::Agent::\"__e0\", callerResource: RefundLab::Order::\"__e0\", requestId: \"\", sessionId: \"\")",
+        "decidedBy": [
+          "refund_weak"
+        ]
+      }
+    }
+  },
+  "request_sha256": "ca553af953d643756df5b6d1711989ac673901ced47d3740b5da5de84d62369e"
+}
