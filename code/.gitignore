@@ -1,0 +1,7 @@
+.venv/
+.vendor/
+verification/
+__pycache__/
+.env
+*.tfstate*
+.aws/
