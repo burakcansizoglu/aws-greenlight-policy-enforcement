@@ -2,6 +2,11 @@
 
 A small reproducible lab for a synthetic refund authorization problem. It compares a deliberately incomplete Cedar policy with reviewed identity, ownership and amount conditions through the actual Greenlight CheckAction API.
 
+## Architecture
+
+![Greenlight lab architecture: business contract, reviewed policy, Greenlight check and decision boundary](drawings/architecture-animated.webp)
+
+The diagram shows the verification flow and its limits. A formal policy claim does not prove a deployed gateway, agent or refund integration.
 ## Run
 
 ```bash
