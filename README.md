@@ -2,6 +2,8 @@
 
 A support agent needs permission to refund an order. A rule saying “above $500 needs approval” leaves identity, ownership, zero or negative amounts, and maximum authority unanswered. This lab makes those gaps visible through the real AWS Greenlight verification service.
 
+[Nextrazen walkthrough · What AWS Greenlight enforces and what your team must decide](https://www.nextrazen.com/blog/what-aws-greenlight-enforces-and-what-your-team-must-decide)
+
 ## Architecture
 
 ![Local Python client, offline input preparation, AWS Greenlight verification API and returned results](drawings/architecture-animated.webp)
@@ -48,7 +50,7 @@ python3 -m venv .venv
 python3 cleanup_local.py
 ```
 
-[Full instructions and prerequisites](code/README.md) · [Problem, service explanation, pricing and results](https://www.nextrazen.com/blog/nextrazen-blog-2/what-aws-greenlight-enforces-and-what-your-team-must-decide-7)
+[Full instructions and prerequisites](code/README.md)
 
 The runner pins the official toolkit service-model download by version and SHA-256. It creates no gateway, IAM policy, Lambda, storage bucket, dashboard or model runtime. Request count is bounded; billed Greenlight cost was not measured, and the absence of created resources is not a $0 cost claim.
 
